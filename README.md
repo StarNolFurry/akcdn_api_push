@@ -21,14 +21,14 @@
 
 ```mermaid
 flowchart LR
-    A[启动服务] --> B[读取配置 config.json]
-    B --> C[轮询公网 IP<br/>间隔可配，默认 60s]
-    C --> D{IP 与已生效<br/>白名单一致?}
+    A["启动服务"] --> B["读取配置 config.json"]
+    B --> C["轮询公网 IP<br/>间隔可配，默认 60s"]
+    C --> D{"IP 与已生效白名单一致?"}
     D -- 是 --> C
-    D -- 否 --> E[PUT /rules/{id}/entry-whitelist]
-    E --> F{提交成功?}
-    F -- 成功 --> G[记录已生效 IP<br/>重置通知状态] --> C
-    F -- 失败 --> H[ServerChan 微信告警<br/>同一 IP 仅一次] --> C
+    D -- 否 --> E["PUT /rules/{id}/entry-whitelist"]
+    E --> F{"提交成功?"}
+    F -- 成功 --> G["记录已生效 IP<br/>重置通知状态"] --> C
+    F -- 失败 --> H["ServerChan 微信告警<br/>同一 IP 仅一次"] --> C
 ```
 
 调用的接口（Akile CDN Open API）：
